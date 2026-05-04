@@ -26,12 +26,13 @@
 \setbeamercolor{block body}{fg=Grafito,bg=white}
 \setbeamercolor{alerted text}{fg=CelesteFCEN}
 \setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{}
 \setbeamertemplate{itemize item}{\color{AzulFCEN}$\blacktriangleright$}
 \setbeamertemplate{itemize subitem}{\color{CelesteFCEN}$\bullet$}
 \setbeamerfont{frametitle}{series=\bfseries,size=\large}
 \setbeamerfont{title}{series=\bfseries}
 
-\title{Tratamiento estadistico y modelado de datos experimentales}
+\title{Inferencia estadistica en datos experimentales}
 \subtitle{Clase de oposicion - 20 minutos}
 \author{Postulante}
 \institute{Departamento de Fisica, FCEN-UBA}
@@ -47,10 +48,10 @@
 % --- Agenda ---
 \begin{frame}{Hoja de ruta (20 min)}
 \begin{enumerate}
-  \item Calidad del dato e incertidumbre.
-  \item Tratamiento estadistico minimo.
-  \item Ajuste de modelo y validacion.
-  \item Cierre: que reportar y por que.
+  \item Del dato al modelo probabilistico.
+  \item Verosimilitud y MLE.
+  \item Inferencia bayesiana.
+  \item Seleccion y validacion de modelos.
 \end{enumerate}
 \end{frame}
 
@@ -58,111 +59,118 @@
 \begin{frame}{Objetivos de aprendizaje}
 \begin{block}{Al finalizar la clase}
 \begin{itemize}
-  \item Distinguir ruido aleatorio de sesgo sistematico.
-  \item Usar estimadores simples con incertidumbre asociada.
-  \item Leer un ajuste como inferencia fisica, no solo numerica.
-  \item Detectar limites del modelo con residuales y $\chi^2_\nu$.
+  \item Formular un problema experimental en terminos probabilisticos.
+  \item Diferenciar estimacion de parametros y comparacion de modelos.
+  \item Justificar una decision inferencial con criterio fisico.
 \end{itemize}
 \end{block}
 \end{frame}
 
-% --- Introduccion: problema experimental ---
-\begin{frame}{Problema experimental de referencia}
-\begin{block}{Escenario}
-Calibracion lineal entre una magnitud de entrada $x$ y una salida medida $y$.
+% --- Del dato al modelo probabilistico ---
+\begin{frame}{Del dato al modelo probabilistico}
+\begin{block}{Punto de partida}
+En un experimento no observamos leyes exactas: observamos datos $D=\{x_i\}$ afectados por ruido y condicionados por parametros $\theta$.
 \end{block}
 
-Preguntas guia para ordenar el analisis:
-\begin{itemize}
-  \item Como resumir dispersion en mediciones repetidas.
-  \item Como propagar incertidumbres a magnitudes derivadas.
-  \item Como decidir si el modelo lineal es suficiente.
-\end{itemize}
-\end{frame}
-
-% --- Tratamiento estadistico: conceptos base ---
-\begin{frame}{Tratamiento estadistico minimo}
-Para $N$ mediciones $x_i$:
+Pregunta central:
 \[
-\bar{x} = \frac{1}{N}\sum_{i=1}^{N} x_i,
-\qquad
-s^2 = \frac{1}{N-1}\sum_{i=1}^{N}(x_i-\bar{x})^2,
-\qquad
-u(\bar{x}) = \frac{s}{\sqrt{N}}.
+\text{Que estructura probabilistica explica mejor lo que medimos?}
+\]
+
+Preguntas operativas:
+\begin{itemize}
+  \item Que valores de $\theta$ hacen plausibles los datos?
+  \item Que cambia cuando cambian los supuestos de ruido?
+\end{itemize}
+\end{frame}
+
+% --- Verosimilitud ---
+\begin{frame}{Verosimilitud y maxima verosimilitud}
+Si suponemos una familia $f(x\mid\theta)$, la verosimilitud es:
+\[
+L(\theta) = \prod_{i=1}^{n} f(x_i\mid \theta)
+\]
+
+El estimador MLE elige:
+\[
+\hat{\theta}_{\mathrm{MLE}} = \arg\max_\theta L(\theta)
 \]
 
 \begin{block}{Lectura fisica}
 \begin{itemize}
-  \item $\bar{x}$: mejor estimacion del valor central.
-  \item $u(\bar{x})$: precision de esa estimacion.
-  \item Reporte: $x = \bar{x} \pm u(\bar{x})$ con unidades y contexto.
+  \item Gaussiano $\Rightarrow$ minimos cuadrados.
+  \item Poissoniano $\Rightarrow$ otra funcion objetivo.
+  \item No hay algoritmo universal: hay supuestos y consecuencias.
 \end{itemize}
 \end{block}
 \end{frame}
 
-% --- Tratamiento estadistico: propagacion ---
-\begin{frame}{Propagacion de incertidumbre}
-Si $z=f(x,y)$, aproximacion de primer orden:
+% --- Bayes ---
+\begin{frame}{El salto bayesiano}
+El teorema de Bayes reorganiza la inferencia como:
 \[
-u^2(z) \approx \left(\frac{\partial f}{\partial x}\right)^2 u^2(x) +
-\left(\frac{\partial f}{\partial y}\right)^2 u^2(y)
+P(\theta\mid D) = \frac{P(D\mid\theta) P(\theta)}{P(D)}
 \]
 
-Ejemplo: $z = x/y$
-\[
-\left(\frac{u(z)}{z}\right)^2 \approx \left(\frac{u(x)}{x}\right)^2 + \left(\frac{u(y)}{y}\right)^2
-\]
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.5\textwidth}
+\begin{itemize}
+  \item Posterior: inferencia actualizada.
+  \item Prior: informacion fisica previa.
+  \item Evidencia: normalizacion y comparacion.
+\end{itemize}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{block}{Ejemplo de prior util}
+\small
+Una masa o escala fisica debe respetar restricciones plausibles.
+\end{block}
+\end{column}
+\end{columns}
 
 \begin{alertblock}{Idea fuerza}
-La propagacion conecta dispersion de mediciones con confiabilidad del resultado final.
+Bayes permite cuantificar incertidumbre sobre parametros de forma natural e incorporar conocimiento fisico previo.
 \end{alertblock}
 \end{frame}
 
-% --- Modelado: ajuste lineal ---
-\begin{frame}{Modelado de datos: ajuste lineal}
-Modelo:
-\[
-y_i = a x_i + b + \epsilon_i
-\]
-
-Estimamos $a,b$ minimizando:
-\[
-S(a,b)=\sum_{i=1}^{N}\frac{(y_i-a x_i-b)^2}{\sigma_i^2}
-\]
+% --- Comparacion de modelos ---
+\begin{frame}{Comparacion de modelos}
+Dos modelos pueden ajustar bien y aun asi diferir en complejidad y poder predictivo.
 
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.52\textwidth}
 \begin{itemize}
-  \item Pendiente $a$: sensibilidad fisica.
-  \item Ordenada $b$: offset instrumental.
+  \item AIC/BIC penalizan complejidad gratuita.
+  \item Validacion predictiva prueba generalizacion.
+  \item Mejor ajuste in-sample no implica mejor modelo fisico.
 \end{itemize}
 \end{column}
 \begin{column}{0.48\textwidth}
 \begin{block}{Pregunta de control}
 \centering
 \small
-\textit{Los parametros tienen interpretacion fisica clara?}
+\textit{La complejidad agregada esta justificada por datos y por fisica?}
 \end{block}
 \end{column}
 \end{columns}
 \end{frame}
 
-% --- Modelado: residuales y calidad de ajuste ---
-\begin{frame}{Calidad del ajuste y validacion}
-Residuales: $r_i = y_i - \hat{y}_i$.
+% --- Validacion ---
+\begin{frame}{Validacion y sobreajuste}
+Residuales y desempeno predictivo responden preguntas complementarias.
 
 \begin{itemize}
-  \item Patron aleatorio en residuales: evidencia a favor del modelo.
-  \item Patron sistematico: indica estructura no capturada.
-  \item $\chi^2_\nu \approx 1$: ajuste compatible con incertidumbres reportadas.
+  \item Residuales con patron sistematico: estructura no capturada.
+  \item Buen ajuste in-sample: necesario, no suficiente.
+  \item Buen desempeno out-of-sample: evidencia mas fuerte.
 \end{itemize}
 
 \vspace{0.4em}
-Riesgos a evitar en 3 puntos:
+Checklist final:
 \begin{itemize}
-  \item Sobreajuste.
-  \item Extrapolacion sin soporte fisico.
-  \item Interpretar un buen ajuste como verdad causal.
+  \item Evitar sobreajuste.
+  \item Limitar extrapolaciones sin sustento fisico.
+  \item No confundir precision numerica con verdad causal.
 \end{itemize}
 \end{frame}
 
@@ -170,16 +178,16 @@ Riesgos a evitar en 3 puntos:
 \begin{frame}{Cierre}
 \begin{block}{Mensajes centrales}
 \begin{enumerate}
-  \item Tratar estadisticamente datos no es un paso cosmetico: define confiabilidad.
-  \item Modelar requiere justificar supuestos y validar residuales.
-  \item El objetivo final es inferencia fisica robusta, no solo una curva bonita.
+  \item La verosimilitud organiza la inferencia frecuentista.
+  \item El enfoque bayesiano incorpora informacion previa y cuantifica incertidumbre en parametros.
+  \item Un modelo fisico defendible debe ajustar, generalizar y ser interpretable.
 \end{enumerate}
 \end{block}
 
 \vspace{0.5em}
 Puente a entrevista:
 \begin{itemize}
-  \item Extensiones posibles: ajuste no lineal, metodos robustos, enfoque bayesiano.
+  \item Extensiones posibles: MCMC, modelos jerarquicos, regularizacion y metodos robustos.
 \end{itemize}
 \end{frame}
 

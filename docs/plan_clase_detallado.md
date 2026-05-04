@@ -2,63 +2,62 @@
 
 ## Tema de la clase
 
-Tratamiento estadistico y modelado de datos experimentales para estudiantes avanzados de la carrera de Fisica.
+Inferencia estadistica y comparacion de modelos para datos experimentales en Fisica.
 
 ## Objetivos de aprendizaje
 
 Al final de la exposicion, se espera que las y los estudiantes puedan:
 
-1. Identificar fuentes de incertidumbre y distinguir error aleatorio de sesgo sistematico.
-2. Aplicar criterios basicos de estimacion y propagacion de incertidumbres.
-3. Interpretar un ajuste de modelo como puente entre datos y teoria fisica.
-4. Evaluar de manera critica calidad de ajuste y limites del modelo.
+1. Interpretar un conjunto de mediciones como realizaciones de un modelo probabilistico.
+2. Explicar por que la verosimilitud es el objeto central de la inferencia frecuentista.
+3. Entender el pasaje desde maxima verosimilitud hacia el enfoque bayesiano.
+4. Evaluar un modelo usando evidencia estadistica y capacidad predictiva, no solo error de ajuste.
 
 ## Temas elegidos y razon de seleccion
 
-1. Calidad de datos experimentales
+1. Del dato al modelo probabilistico
 
-- Que explicar: variabilidad, precision, exactitud, sesgo, outliers.
-- Como explicarlo: ejemplo simple de medicion repetida y discusion guiada.
-- Por que se eligio: instala lenguaje comun para el resto de la clase.
+- Que explicar: una medicion no es un numero exacto sino una realizacion de una variable aleatoria condicionada por un modelo fisico y un modelo de ruido.
+- Como explicarlo: abrir con un ejemplo experimental y reformularlo enseguida en terminos de observaciones $D=\{x_i\}$ y parametros $\theta$.
+- Por que se eligio: instala un punto de vista mas sofisticado y apropiado para estudiantes avanzados.
 
-2. Tratamiento estadistico minimo necesario
+2. Inferencia frecuentista: verosimilitud y MLE
 
-- Que explicar: media, varianza, incertidumbre estandar, propagacion basica.
-- Como explicarlo: formulas claves y una lectura fisica de cada magnitud.
-- Por que se eligio: permite estimar confiabilidad de resultados antes de modelar.
+- Que explicar: funcion de verosimilitud, estimador de maxima verosimilitud y dependencia del metodo respecto de la distribucion asumida para el ruido.
+- Como explicarlo: mostrar $L(\theta)=\prod_i f(x_i\mid \theta)$ y luego explicar que ruido gaussiano lleva a minimos cuadrados, mientras que ruido poissoniano lleva a otra funcion objetivo.
+- Por que se eligio: permite mostrar rigor sin quedar atrapado en un unico algoritmo de ajuste.
 
-3. Modelado de datos experimentales
+3. El salto bayesiano
 
-- Que explicar: ajuste por minimos cuadrados, residuales, chi-cuadrado reducido.
-- Como explicarlo: caso de calibracion lineal con interpretacion de pendiente y ordenada.
-- Por que se eligio: conecta metrica estadistica con parametros fisicos relevantes.
+- Que explicar: teorema de Bayes, prior, posterior e interpretacion de la incertidumbre en parametros.
+- Como explicarlo: contrastar explicitamente la lectura frecuentista y bayesiana de un mismo parametro $\theta$ y destacar el valor de incorporar informacion fisica previa.
+- Por que se eligio: muestra actualidad metodologica y una forma natural de cuantificar incertidumbre.
 
-4. Validacion y toma de decisiones
+4. Seleccion y validacion de modelos
 
-- Que explicar: chequeo de supuestos, sobreajuste, extrapolacion y reportes honestos.
-- Como explicarlo: checklist breve para cerrar el ciclo de analisis.
-- Por que se eligio: fortalece criterio cientifico y evita conclusiones fragiles.
+- Que explicar: diferencia entre ajuste y generalizacion, sobreajuste, residuales, y criterios de comparacion como validacion predictiva, AIC o BIC.
+- Como explicarlo: mostrar que un modelo mas complejo no es automaticamente mejor y que la complejidad debe justificarse fisicamente.
+- Por que se eligio: cierra la clase con una idea fuerte sobre rigor cientifico y modelado responsable.
 
 ## Estructura temporal (20 minutos)
 
-1. Min 0-2: apertura y objetivo de la clase.
-2. Min 2-6: calidad de datos e incertidumbre.
-3. Min 6-11: estadistica descriptiva y propagacion basica.
-4. Min 11-17: modelado con ajuste lineal y lectura de residuales.
-5. Min 17-19: limites del modelo y buenas practicas de reporte.
-6. Min 19-20: cierre con ideas fuerza y puente a preguntas.
+1. Min 0-3: del dato experimental al modelo probabilistico.
+2. Min 3-8: verosimilitud y maxima verosimilitud.
+3. Min 8-13: inferencia bayesiana y rol del prior.
+4. Min 13-17: seleccion de modelos, residuales y validacion predictiva.
+5. Min 17-20: cierre con sintesis metodologica y puente a entrevista.
 
 ## Que debe explicarse y como (guion operativo)
 
-1. Enunciar el problema fisico antes de la matematica.
-2. Introducir cada formula solo cuando resuelve una pregunta concreta.
-3. Alternar conceptualizacion y ejemplo rapido para sostener ritmo.
-4. Mostrar al menos una grafica con datos, recta ajustada y residuales.
-5. Cerrar con mensaje: modelar no es solo ajustar, es justificar supuestos.
+1. Enunciar el problema fisico antes de introducir cualquier formalismo estadistico.
+2. Introducir la verosimilitud como respuesta a una pregunta concreta: que valores de parametro hacen mas plausibles los datos observados.
+3. Usar minimos cuadrados solo como consecuencia del caso gaussiano, no como punto de partida.
+4. Presentar Bayes como ampliacion conceptual, no como reemplazo dogmatico del enfoque frecuentista.
+5. Cerrar con mensaje: ajustar no es inferir, e inferir no es validar automaticamente.
 
 ## Razon global de la propuesta
 
-La clase esta optimizada para tiempo corto: prioriza un recorrido compacto, tecnicamente solido y didacticamente claro. Se cubre lo esencial para que un estudiante avanzado comprenda como pasar de datos ruidosos a inferencias fisicas defendibles.
+La clase esta optimizada para tiempo corto pero con nivel avanzado: evita repasar herramientas elementales ya conocidas y concentra el tiempo en el marco conceptual que articula datos, ruido, parametros y seleccion de modelos. La propuesta muestra criterio estadistico, conexion con practica experimental y capacidad de sintesis.
 
 ## Preparacion para la entrevista de 15 minutos
 
@@ -66,16 +65,16 @@ Posibles ejes de preguntas y respuesta sugerida:
 
 1. Eleccion de contenidos:
 
-- Respuesta: se priorizo transferibilidad metodologica y criterio experimental.
+- Respuesta: se priorizo un nucleo conceptual mas general que minimos cuadrados, adecuado para estudiantes avanzados y transferible a distintos tipos de datos experimentales.
 
 2. Profundidad matematica:
 
-- Respuesta: se calibro para grado avanzado, con foco en interpretacion fisica.
+- Respuesta: se calibro para grado avanzado, priorizando estructura inferencial y lectura fisica de los supuestos estadisticos.
 
 3. Evaluacion de aprendizaje:
 
-- Respuesta: preguntas de chequeo conceptual durante la exposicion y cierre sintetico.
+- Respuesta: preguntas de chequeo conceptual durante la exposicion y un cierre donde se distingue explicitamente ajuste, inferencia y validacion.
 
 4. Extensiones:
 
-- Respuesta: abrir hacia ajuste no lineal, metodos robustos y enfoque bayesiano.
+- Respuesta: abrir hacia MCMC, inferencia jerarquica, regularizacion en problemas mal condicionados y tecnicas robustas frente a outliers.

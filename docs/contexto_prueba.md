@@ -19,9 +19,21 @@ Segun el jurado:
 ## Criterio de diseno para esta preparacion
 
 1. Priorizar claridad conceptual por encima de cobertura extensa.
-2. Enlazar metodos estadisticos con interpretacion fisica.
-3. Mantener un hilo narrativo unico para sostener el tiempo disponible.
-4. Dejar lista una estructura apta para practica cronometrada.
+2. Tratar la estadistica como parte del modelado fisico, no como post-procesamiento.
+3. Mostrar herramientas de inferencia acordes a estudiantes avanzados de la carrera.
+4. Mantener un hilo narrativo unico para sostener el tiempo disponible.
+5. Dejar lista una estructura apta para practica cronometrada.
+
+## Enfoque academico adoptado
+
+La version actual del material evita centrar la clase en un ajuste lineal elemental. En su lugar, toma como nucleo conceptual la inferencia estadistica para datos experimentales:
+
+1. Verosimilitud y estimacion por maxima verosimilitud.
+2. Relacion entre supuestos sobre el ruido y funcion objetivo.
+3. Enfoque bayesiano como marco natural para incorporar conocimiento previo y cuantificar incertidumbre en parametros.
+4. Comparacion y validacion de modelos como criterio epistemico, no solo numerico.
+
+Este encuadre resulta mas adecuado para estudiantes avanzados porque muestra madurez metodologica, articula estadistica con fisica experimental y deja a minimos cuadrados en el lugar correcto: un caso particular de un problema inferencial mas general.
 
 ## Uso de Pixi para compilar la clase
 
@@ -58,4 +70,5 @@ pixi run clean-slides
 ## Estructura minima de entregables
 
 1. `docs/plan_clase_detallado.md`: contenido y estrategia didactica minuto a minuto.
-2. `slides/clase_oposicion.tex`: diapositivas en un unico archivo, separadas por comentarios LaTeX.
+2. `docs/notas_ensayo_oral.md`: guion de exposicion por diapositiva con tiempos, enfasis y transiciones.
+3. `slides/clase_oposicion.tex`: diapositivas en un unico archivo, separadas por comentarios LaTeX.

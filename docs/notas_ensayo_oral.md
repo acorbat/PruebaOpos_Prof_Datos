@@ -8,18 +8,19 @@ Estas notas estan pensadas para una exposicion de 20 minutos dirigida a estudian
 
 **Que decir**
 
-Presentar el tema como un problema metodologico central en la practica experimental: no basta con medir, hay que decidir que informacion es confiable y como conectarla con un modelo fisico.
+Presentar el tema como un problema inferencial central en la practica experimental: no basta con medir, hay que decidir que estructura probabilistica y que modelo fisico hacen inteligibles los datos.
 
 **Enfasis**
 
-Marcar desde el inicio que la clase une dos planos:
+Marcar desde el inicio que la clase une tres planos:
 
-1. Tratamiento estadistico de mediciones.
-2. Modelado para extraer significado fisico.
+1. Datos observados.
+2. Parametros y modelos.
+3. Criterios de validacion.
 
 **Transicion**
 
-"Voy a organizar la clase en cuatro pasos: calidad del dato, estadistica minima, ajuste de modelo y criterios de validacion."
+"Voy a organizar la clase en cuatro pasos: verosimilitud, enfoque bayesiano, comparacion de modelos y validacion." 
 
 ## Slide 2 - Hoja de ruta (20 min)
 
@@ -31,11 +32,11 @@ Explicar brevemente el recorrido para que la audiencia sepa que la clase tiene u
 
 **Enfasis**
 
-Aclarar que no se busca exhaustividad, sino un hilo conceptual robusto y utilizable.
+Aclarar que no se busca exhaustividad, sino un hilo robusto: del dato al modelo, y del modelo a la validacion.
 
 **Transicion**
 
-"Empecemos entonces por el primer problema real: que tan confiable es el dato que medimos."
+"El primer punto es cambiar la pregunta: no que recta ajusta mejor, sino que modelo probabilistico hace plausibles nuestros datos." 
 
 ## Slide 3 - Objetivos de aprendizaje
 
@@ -43,124 +44,137 @@ Aclarar que no se busca exhaustividad, sino un hilo conceptual robusto y utiliza
 
 **Que decir**
 
-Enunciar los objetivos en lenguaje operativo: distinguir tipos de incertidumbre, usar estimadores simples, interpretar un ajuste y reconocer limites del modelo.
+Enunciar objetivos en lenguaje operativo: formular el problema probabilisticamente, estimar parametros y justificar decisiones de modelado.
 
 **Enfasis**
 
-Subrayar que la meta no es solo calcular, sino argumentar experimentalmente.
+Subrayar que la meta no es solo estimar parametros, sino defender metodologicamente por que ese procedimiento es razonable.
 
 **Transicion**
 
-"Para fijar ideas, voy a tomar como ejemplo una calibracion lineal sencilla."
+"Para fijar ideas, partamos de una pregunta general: como conectamos un conjunto de mediciones con un parametro fisico desconocido." 
 
-## Slide 4 - Problema experimental de referencia
+## Slide 4 - Del dato al modelo probabilistico
 
 **Tiempo sugerido:** 2 minutos
 
 **Que decir**
 
-Plantear el caso de calibracion lineal como un ejemplo suficientemente simple para explicar el metodo y suficientemente general para conectar con multiples experiencias de laboratorio.
+Plantear que el objeto primario no es el dato aislado, sino el mecanismo probabilistico que genera los datos una vez fijados ciertos parametros. Introducir notacion $D=\{x_i\}$ y $f(x\mid \theta)$ sin sobreactuar formalismo.
 
 **Puntos clave a mencionar**
 
-1. Hay dispersion entre mediciones.
-2. Hay incertidumbre en magnitudes derivadas.
-3. Hay una decision sobre la adecuacion del modelo.
+1. Los datos no se interpretan sin supuestos sobre el ruido.
+2. El parametro fisico aparece mediado por un modelo estadistico.
+3. La pregunta no es que curva entra mejor, sino que modelo explica mejor.
 
 **Enfasis**
 
-No introducir formulas todavia como centro de la escena. Primero fijar las preguntas.
+No presentar formulas como un ritual algebraico. Primero fijar que problema responde cada objeto matematico.
 
 **Transicion**
 
-"La primera herramienta para responder estas preguntas es un tratamiento estadistico minimo pero bien interpretado."
+"Una vez fijado ese punto de vista, el objeto central aparece de forma natural: la verosimilitud." 
 
-## Slide 5 - Tratamiento estadistico minimo
+## Slide 5 - Verosimilitud y maxima verosimilitud
 
 **Tiempo sugerido:** 3 minutos
 
 **Que decir**
 
-Presentar media, varianza muestral e incertidumbre de la media. Asociar cada formula con una pregunta concreta:
+Presentar la funcion de verosimilitud y explicar que el estimador de maxima verosimilitud elige el parametro que hace mas plausibles los datos observados. Mostrar que el metodo no es unico: depende de la distribucion asumida para el ruido.
 
-1. Donde se concentra la nube de datos.
-2. Cuanta dispersion hay.
-3. Cuanta confianza tengo en el valor medio estimado.
+1. Ruido gaussiano conduce a minimos cuadrados.
+2. Ruido poissoniano conduce a una funcion objetivo distinta.
+3. El algoritmo correcto depende del experimento.
 
 **Enfasis**
 
-Distinguir dispersion de las mediciones de precision del estimador. Esa diferencia suele ser pedagogicamente importante.
+Distinguir claramente entre una receta numerica y un principio inferencial general.
+
+**Tip de ritmo**
+
+Usar solo una frase para cada caso de ruido (gaussiano y poissoniano) para no consumir tiempo algebraico.
 
 **Advertencia didactica**
 
-Evitar una derivacion larga. Lo importante en esta clase es la interpretacion fisica de cada cantidad.
+Evitar derivaciones extensas. Lo importante es que el jurado vea el cambio de nivel conceptual.
 
 **Transicion**
 
-"Una vez que cuantificamos incertidumbre en mediciones directas, la pregunta natural es como se transmite a resultados calculados."
+"Hasta aqui tratamos al parametro como fijo. El enfoque bayesiano cambia justamente esa lectura." 
 
-## Slide 6 - Propagacion de incertidumbre
+## Slide 6 - El salto bayesiano
 
 **Tiempo sugerido:** 3 minutos
 
 **Que decir**
 
-Introducir la formula de propagacion como aproximacion de primer orden. Luego usar el ejemplo de un cociente para mostrar que la incertidumbre relativa del resultado depende de las incertidumbres relativas de las entradas.
+Introducir el teorema de Bayes y explicar que el prior permite incorporar conocimiento fisico previo, mientras que la posterior resume lo que sabemos despues de observar los datos.
+
+**Frase corta sugerida**
+
+"Bayes no reemplaza la fisica: la obliga a explicitar supuestos previos."
 
 **Enfasis**
 
-Explicar que propagar incertidumbre no es un formalismo decorativo: define cuanto podemos confiar en una magnitud que no se mide directamente.
+Subrayar que este marco cuantifica incertidumbre sobre parametros de manera natural y es especialmente util cuando hay restricciones fisicas previas o pocos datos.
 
 **Que evitar**
 
-No entrar en casos con covarianza ni en detalles de orden superior, salvo que aparezcan en la entrevista.
+No abrir una discusion larga sobre filosofias de probabilidad. La comparacion debe ser funcional para el problema experimental.
 
 **Transicion**
 
-"Hasta aqui tratamos datos. El siguiente paso es conectarlos con una ley o modelo."
+"Pero inferir parametros no alcanza: todavia hay que decidir si el modelo elegido merece confianza." 
 
-## Slide 7 - Modelado de datos: ajuste lineal
+## Slide 7 - Comparacion de modelos
 
 **Tiempo sugerido:** 4 minutos
 
 **Que decir**
 
-Introducir el modelo lineal y la idea de minimizar discrepancias ponderadas por incertidumbre. Explicar el significado fisico de la pendiente y la ordenada al origen.
+Explicar que dos modelos pueden ajustar razonablemente bien los datos observados y, aun asi, diferir en complejidad o poder predictivo. Introducir AIC/BIC o evidencia predictiva como criterios para no premiar automaticamente al modelo mas flexible.
 
 **Enfasis**
 
-Insistir en que un ajuste no es solo un algoritmo para obtener numeros: produce parametros con interpretacion experimental.
+Insistir en que el problema no es solo estimar parametros, sino decidir que estructura del modelo esta justificada por los datos y por la fisica.
 
 **Frase util**
 
-"La pregunta central no es solo cual es la mejor recta, sino que nos dicen sus parametros sobre el sistema fisico."
+"En fisica experimental, un modelo mas complejo solo es mejor si explica mas sin convertir el ruido en estructura." 
 
 **Transicion**
 
-"Pero obtener parametros no alcanza: hay que evaluar si el modelo realmente describe el comportamiento observado."
+"Eso nos lleva al ultimo paso: validar que el modelo no solo ajuste, sino que generalice y conserve interpretacion fisica." 
 
-## Slide 8 - Calidad del ajuste y validacion
+## Slide 8 - Validacion y sobreajuste
 
 **Tiempo sugerido:** 3 minutos
 
 **Que decir**
 
-Presentar la idea de residuales y de chi-cuadrado reducido como chequeos de consistencia. Explicar visualmente que un patron sistematico en residuales es una alerta sobre estructura no capturada por el modelo.
+Presentar residuales, validacion predictiva y sobreajuste como parte de una misma idea: un modelo debe sobrevivir fuera del conjunto de datos con el que fue calibrado.
 
 **Enfasis**
 
 Diferenciar claramente:
 
-1. Buen ajuste numerico.
-2. Modelo fisicamente razonable.
+1. Buen ajuste in-sample.
+2. Buen comportamiento predictivo.
+3. Interpretacion fisicamente razonable.
 
 **Cierre conceptual de la slide**
 
-Un buen valor de ajuste no reemplaza la necesidad de revisar supuestos, rango de validez y posibilidad de extrapolacion indebida.
+Un modelo validado no es el que memoriza mejor, sino el que mantiene poder explicativo y predictivo sin sobreajustar.
+
+**Tip de cierre**
+
+Cerrar esta slide con una checklist oral de 3 items: residuales, prediccion out-of-sample y plausibilidad fisica.
 
 **Transicion**
 
-"Con esto llegamos a la idea final: que significa reportar un resultado de manera cientificamente honesta."
+"Con esto podemos cerrar la clase con una idea simple: inferir en fisica es elegir, justificar y poner a prueba modelos." 
 
 ## Slide 9 - Cierre
 
@@ -168,15 +182,15 @@ Un buen valor de ajuste no reemplaza la necesidad de revisar supuestos, rango de
 
 **Que decir**
 
-Retomar los tres mensajes principales de la clase. Reforzar que el objetivo de todo el proceso es pasar de datos ruidosos a inferencias fisicas defendibles.
+Retomar tres mensajes: la verosimilitud organiza la inferencia frecuentista, Bayes permite incorporar informacion fisica previa, y la validacion evita confundir ajuste con conocimiento.
 
 **Enfasis**
 
-Cerrar con una idea fuerte y recordable: modelar no es dibujar una curva, sino justificar una representacion del fenomeno.
+Cerrar con una idea fuerte y recordable: un modelo fisico no se elige por comodidad algebraica, sino por su capacidad de explicar datos con supuestos defendibles.
 
 **Transicion a entrevista**
 
-Mencionar que, si hubiera mas tiempo, la discusion naturalmente se extenderia a ajustes no lineales, metodos robustos y enfoques bayesianos.
+Mencionar que, si hubiera mas tiempo, la discusion naturalmente se extenderia a MCMC, modelos jerarquicos, regularizacion y metodos robustos frente a outliers.
 
 ## Slide 10 - Gracias
 
@@ -202,5 +216,5 @@ Total estimado: 20 minutos.
 
 1. Ensayar una primera version de 22 minutos para identificar recortes naturales.
 2. Ensayar una segunda version de 19 minutos priorizando pausas y claridad.
-3. Preparar una expansion opcional de 2 minutos sobre residuales y chi-cuadrado para usar solo si el ritmo lo permite.
-4. Tener listas dos respuestas breves para la entrevista: por que se eligio ajuste lineal y por que se priorizo interpretacion fisica sobre derivacion formal.
+3. Preparar una expansion opcional de 2 minutos sobre por que minimos cuadrados surge del caso gaussiano.
+4. Tener listas dos respuestas breves para la entrevista: por que se eligio una clase centrada en inferencia y por que regularizacion quedo como extension y no como nucleo.
