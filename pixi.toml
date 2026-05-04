@@ -1,0 +1,16 @@
+[workspace]
+name = "prueba-opos-prof-datos"
+version = "0.1.0"
+description = "Preparacion de clase para prueba de oposicion de Fisica Aplicada y Datos"
+authors = ["Postulante"]
+channels = ["conda-forge"]
+platforms = ["win-64", "linux-64", "osx-64", "osx-arm64"]
+
+[tasks]
+build-slides = "tectonic --outdir slides/build slides/clase_oposicion.tex"
+build-slides-keep = "tectonic --keep-logs --keep-intermediates --outdir slides/build slides/clase_oposicion.tex"
+clean-slides = "python -c \"import shutil, pathlib; p = pathlib.Path('slides/build'); shutil.rmtree(p, ignore_errors=True); print('cleaned slides/build')\""
+
+[dependencies]
+tectonic = ">=0.15.0,<0.16"
+python = ">=3.11,<3.13"

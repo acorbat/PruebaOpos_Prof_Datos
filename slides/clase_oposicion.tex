@@ -1,0 +1,141 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+
+\title{Tratamiento estadistico y modelado de datos experimentales}
+\subtitle{Clase de oposicion - 20 minutos}
+\author{Postulante}
+\institute{Departamento de Fisica, FCEN-UBA}
+\date{Mayo 2026}
+
+\begin{document}
+
+% --- Portada ---
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% --- Agenda y objetivos ---
+\begin{frame}{Objetivos de la clase}
+\begin{itemize}
+  \item Distinguir incertidumbre aleatoria y sesgo sistematico.
+  \item Aplicar tratamiento estadistico basico a datos experimentales.
+  \item Conectar ajuste de modelos con interpretacion fisica.
+  \item Evaluar calidad de ajuste y limites del modelo.
+\end{itemize}
+\end{frame}
+
+% --- Introduccion: problema experimental ---
+\begin{frame}{Problema experimental de referencia}
+Supongamos una calibracion lineal entre una magnitud de entrada $x$ y una salida medida $y$.
+
+\vspace{0.4em}
+Preguntas guia:
+\begin{itemize}
+  \item ?Como resumimos la dispersion de mediciones repetidas?
+  \item ?Como propagamos incertidumbres a una magnitud derivada?
+  \item ?Cuando un modelo lineal describe adecuadamente los datos?
+\end{itemize}
+\end{frame}
+
+% --- Tratamiento estadistico: conceptos base ---
+\begin{frame}{Tratamiento estadistico minimo}
+Para $N$ mediciones $x_i$:
+\[
+\bar{x} = \frac{1}{N}\sum_{i=1}^{N} x_i,
+\qquad
+s^2 = \frac{1}{N-1}\sum_{i=1}^{N}(x_i-\bar{x})^2,
+\qquad
+u(\bar{x}) = \frac{s}{\sqrt{N}}.
+\]
+
+\begin{itemize}
+  \item $\bar{x}$ estima el valor central.
+  \item $u(\bar{x})$ resume incertidumbre de la media.
+  \item Reporte recomendado: $x = \bar{x} \pm u(\bar{x})$ (con unidades).
+\end{itemize}
+\end{frame}
+
+% --- Tratamiento estadistico: propagacion ---
+\begin{frame}{Propagacion de incertidumbre}
+Si $z=f(x,y)$, aproximacion de primer orden:
+\[
+u^2(z) \approx \left(\frac{\partial f}{\partial x}\right)^2 u^2(x) +
+\left(\frac{\partial f}{\partial y}\right)^2 u^2(y)
+\]
+
+Ejemplo: $z = x/y$
+\[
+\left(\frac{u(z)}{z}\right)^2 \approx \left(\frac{u(x)}{x}\right)^2 + \left(\frac{u(y)}{y}\right)^2
+\]
+
+Idea fuerza: la matematica de propagacion traduce dispersion de mediciones en confiabilidad del resultado final.
+\end{frame}
+
+% --- Modelado: ajuste lineal ---
+\begin{frame}{Modelado de datos: ajuste lineal}
+Modelo:
+\[
+y_i = a x_i + b + \epsilon_i
+\]
+
+Estimamos $a,b$ minimizando:
+\[
+S(a,b)=\sum_{i=1}^{N}\frac{(y_i-a x_i-b)^2}{\sigma_i^2}
+\]
+
+\begin{itemize}
+  \item Pendiente $a$: sensibilidad fisica del sistema.
+  \item Ordenada $b$: offset o sesgo instrumental.
+\end{itemize}
+\end{frame}
+
+% --- Modelado: residuales y calidad de ajuste ---
+\begin{frame}{Calidad del ajuste y validacion}
+Residuales: $r_i = y_i - \hat{y}_i$.
+
+\begin{itemize}
+  \item Patron aleatorio en residuales: evidencia a favor del modelo.
+  \item Patron sistematico: indica estructura no capturada.
+  \item $\chi^2_\nu \approx 1$: ajuste compatible con incertidumbres reportadas.
+\end{itemize}
+
+Riesgos a evitar:
+\begin{itemize}
+  \item Sobreajuste.
+  \item Extrapolacion sin soporte fisico.
+  \item Interpretar un buen ajuste como verdad causal.
+\end{itemize}
+\end{frame}
+
+% --- Cierre: mensaje pedagogico ---
+\begin{frame}{Cierre}
+Mensajes centrales:
+\begin{enumerate}
+  \item Tratar estadisticamente datos no es un paso cosmetico: define confiabilidad.
+  \item Modelar requiere justificar supuestos y validar residuales.
+  \item El objetivo final es inferencia fisica robusta, no solo una curva bonita.
+\end{enumerate}
+
+\vspace{0.5em}
+Puente a entrevista:
+\begin{itemize}
+  \item Extensiones posibles: ajuste no lineal, metodos robustos, enfoque bayesiano.
+\end{itemize}
+\end{frame}
+
+% --- Fin ---
+\begin{frame}
+\centering
+\Large Gracias.
+\end{frame}
+
+\end{document}

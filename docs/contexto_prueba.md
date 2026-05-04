@@ -1,0 +1,61 @@
+# Contexto del proyecto y de la prueba
+
+## Objetivo general
+
+Este proyecto organiza el material para una prueba de oposicion de un concurso docente de profesor interino simple de Fisica Aplicada y Datos.
+
+La meta es contar con:
+
+1. Un guion pedagogico claro para una clase corta.
+2. Un soporte visual de diapositivas en LaTeX compilable de forma reproducible.
+3. Una base versionada con Git para iterar y ensayar la exposicion.
+
+## Instructivo de la prueba
+
+Segun el jurado:
+
+"La prueba de oposicion consistira en una exposicion oral en la que debera dictarse una clase de 20 minutos, dirigida a estudiantes avanzados de grado de la carrera de Fisica, sobre tratamiento estadistico y modelado de datos experimentales. A continuacion se realizara una entrevista personal de 15 minutos de duracion."
+
+## Criterio de diseno para esta preparacion
+
+1. Priorizar claridad conceptual por encima de cobertura extensa.
+2. Enlazar metodos estadisticos con interpretacion fisica.
+3. Mantener un hilo narrativo unico para sostener el tiempo disponible.
+4. Dejar lista una estructura apta para practica cronometrada.
+
+## Uso de Pixi para compilar la clase
+
+Este repositorio usa Pixi para asegurar un entorno reproducible.
+
+### Primer uso
+
+```bash
+pixi install
+```
+
+### Compilar diapositivas
+
+```bash
+pixi run build-slides
+```
+
+Salida esperada:
+
+- `slides/build/clase_oposicion.pdf`
+
+### Compilacion con archivos intermedios (depuracion)
+
+```bash
+pixi run build-slides-keep
+```
+
+### Limpiar salida
+
+```bash
+pixi run clean-slides
+```
+
+## Estructura minima de entregables
+
+1. `docs/plan_clase_detallado.md`: contenido y estrategia didactica minuto a minuto.
+2. `slides/clase_oposicion.tex`: diapositivas en un unico archivo, separadas por comentarios LaTeX.

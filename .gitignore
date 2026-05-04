@@ -1,0 +1,26 @@
+# Pixi
+.pixi/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+
+# Generated slides
+slides/build/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
