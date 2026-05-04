@@ -1,7 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 
 \usetheme{Madrid}
-\usecolortheme{seahorse}
+\usecolortheme{default}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -9,12 +9,33 @@
 \usepackage{amsmath,amssymb}
 \usepackage{siunitx}
 \usepackage{booktabs}
+\usepackage{xcolor}
+
+\definecolor{AzulFCEN}{RGB}{0,58,92}
+\definecolor{CelesteFCEN}{RGB}{0,136,170}
+\definecolor{Arena}{RGB}{245,242,233}
+\definecolor{Grafito}{RGB}{33,40,48}
+
+\setbeamercolor{background canvas}{bg=Arena}
+\setbeamercolor{normal text}{fg=Grafito,bg=Arena}
+\setbeamercolor{frametitle}{fg=white,bg=AzulFCEN}
+\setbeamercolor{title}{fg=white,bg=AzulFCEN}
+\setbeamercolor{subtitle}{fg=white,bg=AzulFCEN}
+\setbeamercolor{structure}{fg=AzulFCEN}
+\setbeamercolor{block title}{fg=white,bg=AzulFCEN}
+\setbeamercolor{block body}{fg=Grafito,bg=white}
+\setbeamercolor{alerted text}{fg=CelesteFCEN}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{AzulFCEN}$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{CelesteFCEN}$\bullet$}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamerfont{title}{series=\bfseries}
 
 \title{Tratamiento estadistico y modelado de datos experimentales}
 \subtitle{Clase de oposicion - 20 minutos}
 \author{Postulante}
 \institute{Departamento de Fisica, FCEN-UBA}
-\date{Mayo 2026}
+\date{Mayo MMXXVI}
 
 \begin{document}
 
@@ -23,26 +44,39 @@
   \titlepage
 \end{frame}
 
-% --- Agenda y objetivos ---
-\begin{frame}{Objetivos de la clase}
+% --- Agenda ---
+\begin{frame}{Hoja de ruta (20 min)}
+\begin{enumerate}
+  \item Calidad del dato e incertidumbre.
+  \item Tratamiento estadistico minimo.
+  \item Ajuste de modelo y validacion.
+  \item Cierre: que reportar y por que.
+\end{enumerate}
+\end{frame}
+
+% --- Objetivos ---
+\begin{frame}{Objetivos de aprendizaje}
+\begin{block}{Al finalizar la clase}
 \begin{itemize}
-  \item Distinguir incertidumbre aleatoria y sesgo sistematico.
-  \item Aplicar tratamiento estadistico basico a datos experimentales.
-  \item Conectar ajuste de modelos con interpretacion fisica.
-  \item Evaluar calidad de ajuste y limites del modelo.
+  \item Distinguir ruido aleatorio de sesgo sistematico.
+  \item Usar estimadores simples con incertidumbre asociada.
+  \item Leer un ajuste como inferencia fisica, no solo numerica.
+  \item Detectar limites del modelo con residuales y $\chi^2_\nu$.
 \end{itemize}
+\end{block}
 \end{frame}
 
 % --- Introduccion: problema experimental ---
 \begin{frame}{Problema experimental de referencia}
-Supongamos una calibracion lineal entre una magnitud de entrada $x$ y una salida medida $y$.
+\begin{block}{Escenario}
+Calibracion lineal entre una magnitud de entrada $x$ y una salida medida $y$.
+\end{block}
 
-\vspace{0.4em}
-Preguntas guia:
+Preguntas guia para ordenar el analisis:
 \begin{itemize}
-  \item ?Como resumimos la dispersion de mediciones repetidas?
-  \item ?Como propagamos incertidumbres a una magnitud derivada?
-  \item ?Cuando un modelo lineal describe adecuadamente los datos?
+  \item Como resumir dispersion en mediciones repetidas.
+  \item Como propagar incertidumbres a magnitudes derivadas.
+  \item Como decidir si el modelo lineal es suficiente.
 \end{itemize}
 \end{frame}
 
@@ -57,11 +91,13 @@ s^2 = \frac{1}{N-1}\sum_{i=1}^{N}(x_i-\bar{x})^2,
 u(\bar{x}) = \frac{s}{\sqrt{N}}.
 \]
 
+\begin{block}{Lectura fisica}
 \begin{itemize}
-  \item $\bar{x}$ estima el valor central.
-  \item $u(\bar{x})$ resume incertidumbre de la media.
-  \item Reporte recomendado: $x = \bar{x} \pm u(\bar{x})$ (con unidades).
+  \item $\bar{x}$: mejor estimacion del valor central.
+  \item $u(\bar{x})$: precision de esa estimacion.
+  \item Reporte: $x = \bar{x} \pm u(\bar{x})$ con unidades y contexto.
 \end{itemize}
+\end{block}
 \end{frame}
 
 % --- Tratamiento estadistico: propagacion ---
@@ -77,7 +113,9 @@ Ejemplo: $z = x/y$
 \left(\frac{u(z)}{z}\right)^2 \approx \left(\frac{u(x)}{x}\right)^2 + \left(\frac{u(y)}{y}\right)^2
 \]
 
-Idea fuerza: la matematica de propagacion traduce dispersion de mediciones en confiabilidad del resultado final.
+\begin{alertblock}{Idea fuerza}
+La propagacion conecta dispersion de mediciones con confiabilidad del resultado final.
+\end{alertblock}
 \end{frame}
 
 % --- Modelado: ajuste lineal ---
@@ -92,10 +130,21 @@ Estimamos $a,b$ minimizando:
 S(a,b)=\sum_{i=1}^{N}\frac{(y_i-a x_i-b)^2}{\sigma_i^2}
 \]
 
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.52\textwidth}
 \begin{itemize}
-  \item Pendiente $a$: sensibilidad fisica del sistema.
-  \item Ordenada $b$: offset o sesgo instrumental.
+  \item Pendiente $a$: sensibilidad fisica.
+  \item Ordenada $b$: offset instrumental.
 \end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Pregunta de control}
+\centering
+\small
+\textit{Los parametros tienen interpretacion fisica clara?}
+\end{block}
+\end{column}
+\end{columns}
 \end{frame}
 
 % --- Modelado: residuales y calidad de ajuste ---
@@ -108,7 +157,8 @@ Residuales: $r_i = y_i - \hat{y}_i$.
   \item $\chi^2_\nu \approx 1$: ajuste compatible con incertidumbres reportadas.
 \end{itemize}
 
-Riesgos a evitar:
+\vspace{0.4em}
+Riesgos a evitar en 3 puntos:
 \begin{itemize}
   \item Sobreajuste.
   \item Extrapolacion sin soporte fisico.
@@ -118,12 +168,13 @@ Riesgos a evitar:
 
 % --- Cierre: mensaje pedagogico ---
 \begin{frame}{Cierre}
-Mensajes centrales:
+\begin{block}{Mensajes centrales}
 \begin{enumerate}
   \item Tratar estadisticamente datos no es un paso cosmetico: define confiabilidad.
   \item Modelar requiere justificar supuestos y validar residuales.
   \item El objetivo final es inferencia fisica robusta, no solo una curva bonita.
 \end{enumerate}
+\end{block}
 
 \vspace{0.5em}
 Puente a entrevista:
