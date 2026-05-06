@@ -50,19 +50,19 @@ Para sostener toda la exposicion se usa un unico ejemplo experimental: conteo de
 
 5. Contraste F para modelos anidados
 
-- Que explicar: el test F como herramienta frecuentista para comparar modelos anidados bajo ruido gaussiano. Complemento hipotetico del AIC/BIC: criterios de seleccion vs test de hipotesis.
-- Como explicarlo: introducir un segundo experimento guia, espectroscopia de emision, donde se mide intensidad $I_j$ en posiciones espectrales $\nu_j$ con ruido gaussiano. Modelo M1 (una linea de emision, $p_1=3$ parametros) anidado en M2 (dos lineas, $p_2=5$ parametros). Statistica:
-$$F = \frac{(\mathrm{RSS}_1 - \mathrm{RSS}_2)/(p_2-p_1)}{\mathrm{RSS}_2/(n-p_2)} \sim F_{p_2-p_1,\,n-p_2} \text{ bajo } H_0.$$
-  Rechazar $H_0$ si $F > F_{\alpha}$: la segunda linea es estadisticamente significativa.
-- Por que se eligio: el contraste F es un resultado canonico de estadistica inferencial con aplicacion directa en fisica experimental (espectroscopia, ajuste de picos, modelos con estructura anidada). Ademas, el segundo experimento muestra que la eleccion de la herramienta depende del modelo de ruido: Poisson para conteos discretos, gaussiano para intensidades altas.
-- Conexion con la clase: AIC/BIC y contraste F responden preguntas relacionadas con logica distinta. Presentar ambos cierra el bloque de comparacion de modelos de forma rigorosa.
+- Que explicar: el test F como herramienta frecuentista para comparar modelos anidados. Complemento del AIC/BIC: criterios de seleccion vs test de hipotesis.
+- Como explicarlo: extender el mismo experimento guia. Para conteos altos ($k_i \gg 1$) la aproximacion gaussiana es valida, habilitando el test F. Comparar M1 (tasa constante $\lambda$, $p_1=1$) contra M2 (tasa con deriva lineal $\lambda(t)=a+bt$, $p_2=2$). M1 es M2 con $b=0$. Estadistico:
+$$F = \frac{(\mathrm{RSS}_1 - \mathrm{RSS}_2)/(p_2-p_1)}{\mathrm{RSS}_2/(n-p_2)} \sim F_{1,\,n-2} \text{ bajo } H_0.$$
+  Rechazar $H_0$ si $F > F_{\alpha}$: la deriva en la tasa es estadisticamente significativa.
+- Por que se eligio: mantiene un unico experimento a lo largo de toda la clase. La transicion de Poisson a aproximacion gaussiana es en si misma una ensenanza: el regimen de conteos altos vincula ambos marcos. El contraste F cierra el bloque de comparacion con un resultado canonico de estadistica inferencial.
+- Conexion con la clase: AIC/BIC y contraste F responden preguntas relacionadas con logica distinta. Mostrar ambos sobre el mismo ejemplo refuerza la coherencia del hilo narrativo.
 
 ## Estructura temporal (22 minutos)
 
 1. Min 0-3: del dato experimental al modelo probabilistico.
 2. Min 3-8: verosimilitud y maxima verosimilitud.
 3. Min 8-13: inferencia bayesiana y rol del prior.
-4. Min 13-18: comparacion de modelos (AIC/BIC) y contraste F para modelos anidados (nuevo experimento: espectroscopia).
+4. Min 13-18: comparacion de modelos (AIC/BIC) y contraste F para modelos anidados (mismo experimento Poisson, regimen de conteos altos).
 5. Min 18-20: validacion y sobreajuste.
 6. Min 20-22: cierre con sintesis metodologica y puente a entrevista.
 
@@ -72,7 +72,7 @@ $$F = \frac{(\mathrm{RSS}_1 - \mathrm{RSS}_2)/(p_2-p_1)}{\mathrm{RSS}_2/(n-p_2)}
 2. Introducir la verosimilitud como respuesta a una pregunta concreta: que valores de parametro hacen mas plausibles los datos observados.
 3. Usar minimos cuadrados solo como consecuencia del caso gaussiano, no como punto de partida.
 4. Presentar Bayes como ampliacion conceptual, no como reemplazo dogmatico del enfoque frecuentista.
-5. Mantener un ejemplo unico (conteos Poisson) para evitar saltos de contexto y reforzar comparabilidad entre enfoques.
+5. Mantener un ejemplo unico (conteos Poisson de decaimiento) a lo largo de toda la clase, incluyendo el contraste F en regimen de conteos altos.
 6. Cerrar con mensaje: ajustar no es inferir, e inferir no es validar automaticamente.
 
 ## Razon global de la propuesta

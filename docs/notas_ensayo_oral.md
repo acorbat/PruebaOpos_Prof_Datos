@@ -172,26 +172,26 @@ Insistir en que el problema no es solo estimar parametros, sino decidir que estr
 
 **Tiempo sugerido:** 2.5 minutos
 
-**Contexto del segundo experimento**
+**Contexto del experimento extendido**
 
-Esta slide introduce un escenario diferente al del ejemplo guia: espectroscopia de emision. Se miden intensidades $I_j$ en posiciones espectrales $\nu_j$ con ruido gaussiano (valido cuando los conteos son altos). La pregunta experimental es si el espectro muestra una o dos lineas de emision.
+Se usa el mismo experimento guia: conteo de decaimientos $k_i$ en intervalos de tiempo fijos. La pregunta nueva es si la tasa es estable durante toda la medicion o presenta una deriva temporal. Para conteos altos ($k_i \gg 1$) la aproximacion gaussiana es valida, lo que habilita el test F.
 
 **Que decir**
 
-Presenta los dos modelos anidados:
+Presenta los dos modelos anidados sobre el mismo experimento:
 
-- M1: un pico gaussiano (3 parametros: amplitud, centro, fondo).
-- M2: dos picos gaussianos (5 parametros: dos amplitudes, dos centros, fondo comun).
+- M1: tasa constante $\lambda$ (1 parametro).
+- M2: tasa con deriva lineal $\lambda(t) = a + bt$ (2 parametros). M1 es M2 con $b = 0$.
 
-M1 es caso particular de M2: basta fijar $A_2 = 0$. El contraste F pregunta si la reduccion de RSS al pasar de M1 a M2 es mayor de lo esperado por azar bajo $H_0$.
+El contraste F pregunta si la reduccion de RSS al agregar la deriva es mayor de lo esperado por azar bajo $H_0$.
 
 **Frase util**
 
-"Un segundo pico es real solo si la reduccion en error supera lo atribuible a la variabilidad muestral."
+"La tasa tiene una deriva real solo si la reduccion en error supera lo atribuible a la variabilidad muestral."
 
 **Conexion con la clase**
 
-Subrayar que este experimento usa ruido gaussiano (distinto al Poisson del ejemplo guia): eso ilustra que la herramienta estadistica adecuada depende del mecanismo generador del dato.
+Subrayar que el regimen de conteos altos conecta el modelo Poisson del ejemplo guia con la aproximacion gaussiana requerida por el test F. La transicion entre regimenes es en si misma un mensaje sobre limites de validez de modelos estadisticos.
 
 **Enfasis**
 

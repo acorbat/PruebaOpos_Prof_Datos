@@ -176,36 +176,36 @@ Dos modelos pueden ajustar bien y aun asi diferir en complejidad y poder predict
 
 % --- Contraste F ---
 \begin{frame}{Contraste F: modelos anidados}
-\begin{block}{Segundo escenario: espectroscopia de emision}
+\begin{block}{El mismo experimento, una pregunta nueva}
 \small
-Se mide intensidad $I_j$ en $n$ posiciones espectrales $\nu_j$ con ruido gaussiano (conteos altos).
-Pregunta: ?`hay una o dos lineas de emision?
+En conteos altos ($k_i \gg 1$) la aproximacion gaussiana es valida.\\[2pt]
+Pregunta: ?`la tasa de decaimiento es estable o cambia con el tiempo?
 \end{block}
 
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.5\textwidth}
 \begin{itemize}
-  \item \textbf{M1}: un pico gaussiano, $p_1 = 3$ par.
-  \item \textbf{M2}: dos picos, $p_2 = 5$ par.
-  \item M1 anidado en M2: $A_2 = 0$ reduce M2 a M1.
+  \item \textbf{M1}: tasa constante $\lambda$, $p_1 = 1$ par.
+  \item \textbf{M2}: deriva lineal $\lambda(t) = a + bt$, $p_2 = 2$ par.
+  \item M1 anidado en M2: $b = 0$ recupera M1.
 \end{itemize}
 \vspace{0.4em}
 \small
 \[
 F = \frac{(\mathrm{RSS}_1 - \mathrm{RSS}_2)/(p_2-p_1)}{\mathrm{RSS}_2/(n-p_2)}
 \]
-\small Bajo $H_0$: $F \sim F_{p_2-p_1,\;n-p_2}$.
+\small Bajo $H_0$: $F \sim F_{1,\;n-2}$.
 \end{column}
 \begin{column}{0.5\textwidth}
 \begin{block}{Complemento de AIC/BIC}
 \small
-AIC/BIC: \textit{criterios de seleccion}.\\[3pt]
-Contraste F: \textit{test de hipotesis}.\\[6pt]
+AIC/BIC: \textit{criterios de seleccion}.\\\ [3pt]
+Contraste F: \textit{test de hipotesis}.\\\ [6pt]
 Responden preguntas relacionadas, pero distintas.
 \end{block}
 \begin{alertblock}{Lectura fisica}
 \small
-Un segundo pico es real solo si la reduccion en RSS supera lo esperable por azar.
+Una deriva es real solo si la reduccion en RSS supera lo esperable por azar.
 \end{alertblock}
 \end{column}
 \end{columns}
