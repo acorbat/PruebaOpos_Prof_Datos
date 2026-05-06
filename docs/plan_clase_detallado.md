@@ -11,7 +11,7 @@ Al final de la exposicion, se espera que las y los estudiantes puedan:
 1. Interpretar un conjunto de mediciones como realizaciones de un modelo probabilistico.
 2. Explicar por que la verosimilitud es el objeto central de la inferencia frecuentista.
 3. Entender el pasaje desde maxima verosimilitud hacia el enfoque bayesiano.
-4. Evaluar un modelo usando evidencia estadistica y capacidad predictiva, no solo error de ajuste.
+4. Evaluar un modelo usando evidencia estadistica (AIC/BIC, contraste F) y capacidad predictiva, no solo error de ajuste.
 
 ## Ejemplo guia de la clase
 
@@ -46,15 +46,25 @@ Para sostener toda la exposicion se usa un unico ejemplo experimental: conteo de
 
 - Que explicar: diferencia entre ajuste y generalizacion, sobreajuste, residuales, y criterios de comparacion como validacion predictiva, AIC o BIC.
 - Como explicarlo: mostrar que un modelo mas complejo no es automaticamente mejor y que la complejidad debe justificarse fisicamente.
-- Por que se eligio: cierra la clase con una idea fuerte sobre rigor cientifico y modelado responsable.
+- Por que se eligio: introduce el marco correcto para decidir entre modelos, mas alla de minimizar error.
 
-## Estructura temporal (20 minutos)
+5. Contraste F para modelos anidados
+
+- Que explicar: el test F como herramienta frecuentista para comparar modelos anidados bajo ruido gaussiano. Complemento hipotetico del AIC/BIC: criterios de seleccion vs test de hipotesis.
+- Como explicarlo: introducir un segundo experimento guia, espectroscopia de emision, donde se mide intensidad $I_j$ en posiciones espectrales $\nu_j$ con ruido gaussiano. Modelo M1 (una linea de emision, $p_1=3$ parametros) anidado en M2 (dos lineas, $p_2=5$ parametros). Statistica:
+$$F = \frac{(\mathrm{RSS}_1 - \mathrm{RSS}_2)/(p_2-p_1)}{\mathrm{RSS}_2/(n-p_2)} \sim F_{p_2-p_1,\,n-p_2} \text{ bajo } H_0.$$
+  Rechazar $H_0$ si $F > F_{\alpha}$: la segunda linea es estadisticamente significativa.
+- Por que se eligio: el contraste F es un resultado canonico de estadistica inferencial con aplicacion directa en fisica experimental (espectroscopia, ajuste de picos, modelos con estructura anidada). Ademas, el segundo experimento muestra que la eleccion de la herramienta depende del modelo de ruido: Poisson para conteos discretos, gaussiano para intensidades altas.
+- Conexion con la clase: AIC/BIC y contraste F responden preguntas relacionadas con logica distinta. Presentar ambos cierra el bloque de comparacion de modelos de forma rigorosa.
+
+## Estructura temporal (22 minutos)
 
 1. Min 0-3: del dato experimental al modelo probabilistico.
 2. Min 3-8: verosimilitud y maxima verosimilitud.
 3. Min 8-13: inferencia bayesiana y rol del prior.
-4. Min 13-17: seleccion de modelos, residuales y validacion predictiva.
-5. Min 17-20: cierre con sintesis metodologica y puente a entrevista.
+4. Min 13-18: comparacion de modelos (AIC/BIC) y contraste F para modelos anidados (nuevo experimento: espectroscopia).
+5. Min 18-20: validacion y sobreajuste.
+6. Min 20-22: cierre con sintesis metodologica y puente a entrevista.
 
 ## Que debe explicarse y como (guion operativo)
 

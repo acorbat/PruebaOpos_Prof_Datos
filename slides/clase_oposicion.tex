@@ -174,6 +174,43 @@ Dos modelos pueden ajustar bien y aun asi diferir en complejidad y poder predict
 \end{columns}
 \end{frame}
 
+% --- Contraste F ---
+\begin{frame}{Contraste F: modelos anidados}
+\begin{block}{Segundo escenario: espectroscopia de emision}
+\small
+Se mide intensidad $I_j$ en $n$ posiciones espectrales $\nu_j$ con ruido gaussiano (conteos altos).
+Pregunta: ?`hay una o dos lineas de emision?
+\end{block}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.5\textwidth}
+\begin{itemize}
+  \item \textbf{M1}: un pico gaussiano, $p_1 = 3$ par.
+  \item \textbf{M2}: dos picos, $p_2 = 5$ par.
+  \item M1 anidado en M2: $A_2 = 0$ reduce M2 a M1.
+\end{itemize}
+\vspace{0.4em}
+\small
+\[
+F = \frac{(\mathrm{RSS}_1 - \mathrm{RSS}_2)/(p_2-p_1)}{\mathrm{RSS}_2/(n-p_2)}
+\]
+\small Bajo $H_0$: $F \sim F_{p_2-p_1,\;n-p_2}$.
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{block}{Complemento de AIC/BIC}
+\small
+AIC/BIC: \textit{criterios de seleccion}.\\[3pt]
+Contraste F: \textit{test de hipotesis}.\\[6pt]
+Responden preguntas relacionadas, pero distintas.
+\end{block}
+\begin{alertblock}{Lectura fisica}
+\small
+Un segundo pico es real solo si la reduccion en RSS supera lo esperable por azar.
+\end{alertblock}
+\end{column}
+\end{columns}
+\end{frame}
+
 % --- Validacion ---
 \begin{frame}{Validacion y sobreajuste}
 Residuales y desempeno predictivo responden preguntas complementarias.

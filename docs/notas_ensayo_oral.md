@@ -166,9 +166,46 @@ Insistir en que el problema no es solo estimar parametros, sino decidir que estr
 
 **Transicion**
 
-"Eso nos lleva al ultimo paso: validar que el modelo no solo ajuste, sino que generalice y conserve interpretacion fisica." 
+"Los criterios globales como AIC o BIC nos orientan, pero cuando los modelos son anidados tenemos una herramienta frecuentista especifica: el contraste F." 
 
-## Slide 9 - Validacion y sobreajuste
+## Slide 9 - Contraste F: modelos anidados
+
+**Tiempo sugerido:** 2.5 minutos
+
+**Contexto del segundo experimento**
+
+Esta slide introduce un escenario diferente al del ejemplo guia: espectroscopia de emision. Se miden intensidades $I_j$ en posiciones espectrales $\nu_j$ con ruido gaussiano (valido cuando los conteos son altos). La pregunta experimental es si el espectro muestra una o dos lineas de emision.
+
+**Que decir**
+
+Presenta los dos modelos anidados:
+
+- M1: un pico gaussiano (3 parametros: amplitud, centro, fondo).
+- M2: dos picos gaussianos (5 parametros: dos amplitudes, dos centros, fondo comun).
+
+M1 es caso particular de M2: basta fijar $A_2 = 0$. El contraste F pregunta si la reduccion de RSS al pasar de M1 a M2 es mayor de lo esperado por azar bajo $H_0$.
+
+**Frase util**
+
+"Un segundo pico es real solo si la reduccion en error supera lo atribuible a la variabilidad muestral."
+
+**Conexion con la clase**
+
+Subrayar que este experimento usa ruido gaussiano (distinto al Poisson del ejemplo guia): eso ilustra que la herramienta estadistica adecuada depende del mecanismo generador del dato.
+
+**Enfasis**
+
+Distinguir claramente: AIC/BIC son criterios de seleccion; el contraste F es un test de hipotesis. Responden preguntas relacionadas pero con logica diferente.
+
+**Que evitar**
+
+No detallar la distribucion $F$ mas alla de nombrarla. El mensaje es el principio, no la tabla de cuantiles.
+
+**Transicion**
+
+"Con eso, llegamos al ultimo paso: validar que el modelo no solo ajuste, sino que generalice fuera de la muestra." 
+
+## Slide 10 - Validacion y sobreajuste
 
 **Tiempo sugerido:** 3 minutos
 
@@ -196,7 +233,7 @@ Cerrar esta slide con una checklist oral de 3 items: residuales, prediccion out-
 
 "Con esto podemos cerrar la clase con una idea simple: inferir en fisica es elegir, justificar y poner a prueba modelos." 
 
-## Slide 10 - Cierre
+## Slide 11 - Cierre
 
 **Tiempo sugerido:** 1.5 minutos
 
@@ -212,7 +249,7 @@ Cerrar con una idea fuerte y recordable: un modelo fisico no se elige por comodi
 
 Mencionar que, si hubiera mas tiempo, la discusion naturalmente se extenderia a MCMC, modelos jerarquicos, regularizacion y metodos robustos frente a outliers.
 
-## Slide 11 - Gracias
+## Slide 12 - Gracias
 
 **Tiempo sugerido:** 30 segundos
 
@@ -227,11 +264,12 @@ Cerrar con disponibilidad para preguntas. Si se abre la entrevista inmediatament
 3. Slide 5 (ejemplo guia Poisson): 1.5 minutos.
 4. Slide 6 (verosimilitud y MLE): 3 minutos.
 5. Slide 7 (inferencia bayesiana): 3 minutos.
-6. Slide 8 (comparacion de modelos): 3 minutos.
-7. Slide 9 (validacion y sobreajuste): 3 minutos.
-8. Slides 10 y 11 (cierre y gracias): 2 minutos.
+6. Slide 8 (comparacion: AIC/BIC): 2.5 minutos.
+7. Slide 9 (contraste F, modelos anidados): 2.5 minutos.
+8. Slide 10 (validacion y sobreajuste): 3 minutos.
+9. Slides 11 y 12 (cierre y gracias): 2 minutos.
 
-Total estimado: 20 minutos.
+Total estimado: 22 minutos.
 
 ## Recomendaciones de ensayo
 
