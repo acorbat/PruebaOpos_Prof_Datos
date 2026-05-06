@@ -22,13 +22,13 @@ Marcar desde el inicio que la clase une tres planos:
 
 "Voy a organizar la clase en cuatro pasos: verosimilitud, enfoque bayesiano, comparacion de modelos y validacion." 
 
-## Slide 2 - Hoja de ruta (20 min)
+## Slide 2 - Hoja de ruta
 
 **Tiempo sugerido:** 1 minuto
 
 **Que decir**
 
-Explicar brevemente el recorrido para que la audiencia sepa que la clase tiene una estructura corta y deliberada. Mostrar que la seleccion de temas responde a una restriccion real de tiempo.
+Explicar brevemente el recorrido para que la audiencia sepa que la clase tiene una estructura deliberada. Mostrar que la seleccion de temas responde a un criterio conceptual, no a una lista exhaustiva.
 
 **Enfasis**
 
@@ -74,9 +74,29 @@ No presentar formulas como un ritual algebraico. Primero fijar que problema resp
 
 **Transicion**
 
-"Una vez fijado ese punto de vista, el objeto central aparece de forma natural: la verosimilitud." 
+"Una vez fijado ese punto de vista, el ejemplo lo vuelve concreto: los conteos de decaimiento que registramos." 
 
-## Slide 5 - Verosimilitud y maxima verosimilitud
+## Slide 5 - Ejemplo guia: conteo de decaimientos
+
+**Tiempo sugerido:** 1.5 minutos
+
+**Que decir**
+
+Presenta el contexto experimental: en intervalos fijos de tiempo se registran conteos $k_i$ de eventos de decaimiento. El modelo natural es Poisson con tasa $\lambda$. Indicar que este ejemplo se usara como hilo conductor para los proximos tres bloques.
+
+**Enfasis**
+
+Subrayar que el modelo estadistico surge del experimento, no se impone por conveniencia algebraica.
+
+**Frase corta sugerida**
+
+"No elegimos Poisson por elegancia: lo elegimos porque los conteos son discretos y el proceso es estacionario."
+
+**Transicion**
+
+"Con ese ejemplo en mente, aparece naturalmente el objeto central de la inferencia frecuentista: la verosimilitud."
+
+## Slide 6 - Verosimilitud y maxima verosimilitud
 
 **Tiempo sugerido:** 3 minutos
 
@@ -104,7 +124,7 @@ Evitar derivaciones extensas. Lo importante es que el jurado vea el cambio de ni
 
 "Hasta aqui tratamos al parametro como fijo. El enfoque bayesiano cambia justamente esa lectura." 
 
-## Slide 6 - El salto bayesiano
+## Slide 7 - El salto bayesiano
 
 **Tiempo sugerido:** 3 minutos
 
@@ -128,7 +148,7 @@ No abrir una discusion larga sobre filosofias de probabilidad. La comparacion de
 
 "Pero inferir parametros no alcanza: todavia hay que decidir si el modelo elegido merece confianza." 
 
-## Slide 7 - Comparacion de modelos
+## Slide 8 - Comparacion de modelos
 
 **Tiempo sugerido:** 4 minutos
 
@@ -148,7 +168,7 @@ Insistir en que el problema no es solo estimar parametros, sino decidir que estr
 
 "Eso nos lleva al ultimo paso: validar que el modelo no solo ajuste, sino que generalice y conserve interpretacion fisica." 
 
-## Slide 8 - Validacion y sobreajuste
+## Slide 9 - Validacion y sobreajuste
 
 **Tiempo sugerido:** 3 minutos
 
@@ -176,7 +196,7 @@ Cerrar esta slide con una checklist oral de 3 items: residuales, prediccion out-
 
 "Con esto podemos cerrar la clase con una idea simple: inferir en fisica es elegir, justificar y poner a prueba modelos." 
 
-## Slide 9 - Cierre
+## Slide 10 - Cierre
 
 **Tiempo sugerido:** 1.5 minutos
 
@@ -192,7 +212,7 @@ Cerrar con una idea fuerte y recordable: un modelo fisico no se elige por comodi
 
 Mencionar que, si hubiera mas tiempo, la discusion naturalmente se extenderia a MCMC, modelos jerarquicos, regularizacion y metodos robustos frente a outliers.
 
-## Slide 10 - Gracias
+## Slide 11 - Gracias
 
 **Tiempo sugerido:** 30 segundos
 
@@ -202,13 +222,14 @@ Cerrar con disponibilidad para preguntas. Si se abre la entrevista inmediatament
 
 ## Distribucion total sugerida
 
-1. Slides 1 a 3: 3 minutos.
-2. Slide 4: 2 minutos.
-3. Slide 5: 3 minutos.
-4. Slide 6: 3 minutos.
-5. Slide 7: 4 minutos.
-6. Slide 8: 3 minutos.
-7. Slides 9 y 10: 2 minutos.
+1. Slides 1 a 3 (portada, ruta, objetivos): 3 minutos.
+2. Slide 4 (dato al modelo): 1.5 minutos.
+3. Slide 5 (ejemplo guia Poisson): 1.5 minutos.
+4. Slide 6 (verosimilitud y MLE): 3 minutos.
+5. Slide 7 (inferencia bayesiana): 3 minutos.
+6. Slide 8 (comparacion de modelos): 3 minutos.
+7. Slide 9 (validacion y sobreajuste): 3 minutos.
+8. Slides 10 y 11 (cierre y gracias): 2 minutos.
 
 Total estimado: 20 minutos.
 
