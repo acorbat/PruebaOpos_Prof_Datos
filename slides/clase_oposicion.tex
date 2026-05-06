@@ -32,10 +32,10 @@
 \setbeamerfont{frametitle}{series=\bfseries,size=\large}
 \setbeamerfont{title}{series=\bfseries}
 
-\title{Inferencia estadistica en datos experimentales}
+\title{Inferencia estadística en datos experimentales}
 \subtitle{}
-\author{Agustin Corbat}
-\institute{Departamento de Fisica, FCEN-UBA}
+\author{Agustín Corbat}
+\institute{Departamento de Física, FCEN-UBA}
 \date{}
 
 \begin{document}
@@ -48,10 +48,10 @@
 % --- Agenda ---
 \begin{frame}{Hoja de ruta}
 \begin{enumerate}
-  \item Del dato al modelo probabilistico.
+  \item Del dato al modelo probabilístico.
   \item Verosimilitud y MLE.
   \item Inferencia bayesiana.
-  \item Seleccion y validacion de modelos.
+  \item Selección y validación de modelos.
 \end{enumerate}
 \end{frame}
 
@@ -59,33 +59,33 @@
 \begin{frame}{Objetivos de aprendizaje}
 \begin{block}{Al finalizar la clase}
 \begin{itemize}
-  \item Formular un problema experimental en terminos probabilisticos.
-  \item Diferenciar estimacion de parametros y comparacion de modelos.
-  \item Justificar una decision inferencial con criterio fisico.
+  \item Formular un problema experimental en términos probabilísticos.
+  \item Diferenciar estimación de parámetros y comparación de modelos.
+  \item Justificar una decisión inferencial con criterio físico.
 \end{itemize}
 \end{block}
 \end{frame}
 
 % --- Del dato al modelo probabilistico ---
-\begin{frame}{Del dato al modelo probabilistico}
+\begin{frame}{Del dato al modelo probabilístico}
 \begin{block}{Punto de partida}
-En un experimento no observamos leyes exactas: observamos datos $D=\{x_i\}$ afectados por ruido y condicionados por parametros $\theta$.
+En un experimento no observamos leyes exactas: observamos datos $D=\{x_i\}$ afectados por ruido y condicionados por parámetros $\theta$.
 \end{block}
 
 Pregunta central:
 \[
-\text{Que estructura probabilistica explica mejor lo que medimos?}
+\text{¿Qué estructura probabilística explica mejor lo que medimos?}
 \]
 
 Preguntas operativas:
 \begin{itemize}
-  \item Que valores de $\theta$ hacen plausibles los datos?
-  \item Que cambia cuando cambian los supuestos de ruido?
+  \item ¿Qué valores de $\theta$ hacen plausibles los datos?
+  \item ¿Qué cambia cuando cambian los supuestos de ruido?
 \end{itemize}
 \end{frame}
 
 % --- Ejemplo guia ---
-\begin{frame}{Ejemplo guia: conteo de decaimientos}
+\begin{frame}{Ejemplo guía: conteo de decaimientos}
 \begin{block}{Escenario experimental}
 En intervalos fijos de tiempo registramos conteos $k_i$ de eventos de decaimiento.
 \end{block}
@@ -93,16 +93,16 @@ En intervalos fijos de tiempo registramos conteos $k_i$ de eventos de decaimient
 \begin{itemize}
   \item Modelo de ruido natural: $k_i \sim \mathrm{Poisson}(\lambda)$.
   \item Objetivo: inferir la tasa media $\lambda$ y su incertidumbre.
-  \item Pregunta metodologica: que cambia frente al caso gaussiano?
+  \item Pregunta metodológica: ¿qué cambia frente al caso gaussiano?
 \end{itemize}
 
 \begin{alertblock}{Mensaje}
-El experimento sugiere el modelo estadistico: no todo problema debe forzarse a minimos cuadrados.
+El experimento sugiere el modelo estadístico: no todo problema debe forzarse a mínimos cuadrados.
 \end{alertblock}
 \end{frame}
 
 % --- Verosimilitud ---
-\begin{frame}{Verosimilitud y maxima verosimilitud}
+\begin{frame}{Verosimilitud y máxima verosimilitud}
 Si suponemos una familia $f(x\mid\theta)$, la verosimilitud es:
 \[
 L(\theta) = \prod_{i=1}^{n} f(x_i\mid \theta)
@@ -113,10 +113,10 @@ El estimador MLE elige:
 \hat{\theta}_{\mathrm{MLE}} = \arg\max_\theta L(\theta)
 \]
 
-\begin{block}{Lectura fisica}
+\begin{block}{Lectura física}
 \begin{itemize}
-  \item Gaussiano $\Rightarrow$ minimos cuadrados.
-  \item Poissoniano $\Rightarrow$ otra funcion objetivo.
+  \item Gaussiano $\Rightarrow$ mínimos cuadrados.
+  \item Poissoniano $\Rightarrow$ otra función objetivo.
   \item No hay algoritmo universal: hay supuestos y consecuencias.
 \end{itemize}
 \end{block}
@@ -135,40 +135,40 @@ P(\theta\mid D) = \frac{P(D\mid\theta) P(\theta)}{P(D)}
 \begin{column}{0.5\textwidth}
 \begin{itemize}
   \item Posterior: inferencia actualizada.
-  \item Prior: informacion fisica previa.
-  \item Evidencia: normalizacion y comparacion.
+  \item Prior: información física previa.
+  \item Evidencia: normalización y comparación.
 \end{itemize}
 \end{column}
 \begin{column}{0.5\textwidth}
-\begin{block}{Ejemplo de prior util}
+\begin{block}{Ejemplo de prior útil}
 \small
-Para la tasa $\lambda$ del ejemplo, elegir soporte positivo ($\lambda>0$) evita regiones no fisicas.
+Para la tasa $\lambda$ del ejemplo, elegir soporte positivo ($\lambda>0$) evita regiones no físicas.
 \end{block}
 \end{column}
 \end{columns}
 
 \begin{alertblock}{Idea fuerza}
-Bayes permite cuantificar incertidumbre sobre parametros de forma natural e incorporar conocimiento fisico previo.
+Bayes permite cuantificar incertidumbre sobre parámetros de forma natural e incorporar conocimiento físico previo.
 \end{alertblock}
 \end{frame}
 
 % --- Comparacion de modelos ---
-\begin{frame}{Comparacion de modelos}
-Dos modelos pueden ajustar bien y aun asi diferir en complejidad y poder predictivo.
+\begin{frame}{Comparación de modelos}
+Dos modelos pueden ajustar bien y aún así diferir en complejidad y poder predictivo.
 
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.52\textwidth}
 \begin{itemize}
   \item AIC/BIC penalizan complejidad gratuita.
-  \item Validacion predictiva prueba generalizacion.
-  \item Mejor ajuste in-sample no implica mejor modelo fisico.
+  \item Validación predictiva prueba generalización.
+  \item Mejor ajuste in-sample no implica mejor modelo físico.
 \end{itemize}
 \end{column}
 \begin{column}{0.48\textwidth}
 \begin{block}{Pregunta de control}
 \centering
 \small
-\textit{La complejidad agregada esta justificada por datos y por fisica?}
+\textit{¿La complejidad agregada está justificada por datos y por física?}
 \end{block}
 \end{column}
 \end{columns}
@@ -178,8 +178,8 @@ Dos modelos pueden ajustar bien y aun asi diferir en complejidad y poder predict
 \begin{frame}{Contraste F: modelos anidados}
 \begin{block}{El mismo experimento, una pregunta nueva}
 \small
-En conteos altos ($k_i \gg 1$) la aproximacion gaussiana es valida.\\[2pt]
-Pregunta: ?`la tasa de decaimiento es estable o cambia con el tiempo?
+En conteos altos ($k_i \gg 1$) la aproximación gaussiana es válida.\\[2pt]
+Pregunta: ¿la tasa de decaimiento es estable o cambia con el tiempo?
 \end{block}
 
 \begin{columns}[T,onlytextwidth]
@@ -199,34 +199,34 @@ F = \frac{(\mathrm{RSS}_1 - \mathrm{RSS}_2)/(p_2-p_1)}{\mathrm{RSS}_2/(n-p_2)}
 \begin{column}{0.5\textwidth}
 \begin{block}{Complemento de AIC/BIC}
 \small
-AIC/BIC: \textit{criterios de seleccion}.\\\ [3pt]
-Contraste F: \textit{test de hipotesis}.\\\ [6pt]
+AIC/BIC: \textit{criterios de selección}.\\[3pt]
+Contraste F: \textit{test de hipótesis}.\\[6pt]
 Responden preguntas relacionadas, pero distintas.
 \end{block}
-\begin{alertblock}{Lectura fisica}
+\begin{alertblock}{Lectura física}
 \small
-Una deriva es real solo si la reduccion en RSS supera lo esperable por azar.
+Una deriva es real solo si la reducción en RSS supera lo esperable por azar.
 \end{alertblock}
 \end{column}
 \end{columns}
 \end{frame}
 
 % --- Validacion ---
-\begin{frame}{Validacion y sobreajuste}
-Residuales y desempeno predictivo responden preguntas complementarias.
+\begin{frame}{Validación y sobreajuste}
+Residuales y desempeño predictivo responden preguntas complementarias.
 
 \begin{itemize}
-  \item Residuales con patron sistematico: estructura no capturada.
+  \item Residuales con patrón sistemático: estructura no capturada.
   \item Buen ajuste in-sample: necesario, no suficiente.
-  \item Buen desempeno out-of-sample: evidencia mas fuerte.
+  \item Buen desempeño out-of-sample: evidencia más fuerte.
 \end{itemize}
 
 \vspace{0.4em}
 Checklist final:
 \begin{itemize}
   \item Evitar sobreajuste.
-  \item Limitar extrapolaciones sin sustento fisico.
-  \item No confundir precision numerica con verdad causal.
+  \item Limitar extrapolaciones sin sustento físico.
+  \item No confundir precisión numérica con verdad causal.
 \end{itemize}
 \end{frame}
 
@@ -235,15 +235,15 @@ Checklist final:
 \begin{block}{Mensajes centrales}
 \begin{enumerate}
   \item La verosimilitud organiza la inferencia frecuentista.
-  \item El enfoque bayesiano incorpora informacion previa y cuantifica incertidumbre en parametros.
-  \item Un modelo fisico defendible debe ajustar, generalizar y ser interpretable.
+  \item El enfoque bayesiano incorpora información previa y cuantifica incertidumbre en parámetros.
+  \item Un modelo físico defendible debe ajustar, generalizar y ser interpretable.
 \end{enumerate}
 \end{block}
 
 \vspace{0.5em}
 Puente a entrevista:
 \begin{itemize}
-  \item Extensiones posibles: MCMC, modelos jerarquicos, regularizacion y metodos robustos.
+  \item Extensiones posibles: MCMC, modelos jerárquicos, regularización y métodos robustos.
 \end{itemize}
 \end{frame}
 
