@@ -13,6 +13,15 @@ Al final de la exposicion, se espera que las y los estudiantes puedan:
 3. Entender el pasaje desde maxima verosimilitud hacia el enfoque bayesiano.
 4. Evaluar un modelo usando evidencia estadistica y capacidad predictiva, no solo error de ajuste.
 
+## Ejemplo guia de la clase
+
+Para sostener toda la exposicion se usa un unico ejemplo experimental: conteo de eventos de decaimiento en intervalos de tiempo fijos.
+
+1. Dato observado: conteos $k_i$ por intervalo.
+2. Modelo estadistico natural: $k_i \sim \mathrm{Poisson}(\lambda)$.
+3. Parametro de interes: tasa media de conteo $\lambda$.
+4. Uso didactico: mostrar como cambian estimacion e incertidumbre al comparar lectura frecuentista y bayesiana.
+
 ## Temas elegidos y razon de seleccion
 
 1. Del dato al modelo probabilistico
@@ -24,13 +33,13 @@ Al final de la exposicion, se espera que las y los estudiantes puedan:
 2. Inferencia frecuentista: verosimilitud y MLE
 
 - Que explicar: funcion de verosimilitud, estimador de maxima verosimilitud y dependencia del metodo respecto de la distribucion asumida para el ruido.
-- Como explicarlo: mostrar $L(\theta)=\prod_i f(x_i\mid \theta)$ y luego explicar que ruido gaussiano lleva a minimos cuadrados, mientras que ruido poissoniano lleva a otra funcion objetivo.
+- Como explicarlo: mostrar $L(\theta)=\prod_i f(x_i\mid \theta)$ y usar el ejemplo de conteos para exhibir que el MLE de $\lambda$ surge de la verosimilitud Poisson, mientras que en el caso gaussiano aparece minimos cuadrados.
 - Por que se eligio: permite mostrar rigor sin quedar atrapado en un unico algoritmo de ajuste.
 
 3. El salto bayesiano
 
 - Que explicar: teorema de Bayes, prior, posterior e interpretacion de la incertidumbre en parametros.
-- Como explicarlo: contrastar explicitamente la lectura frecuentista y bayesiana de un mismo parametro $\theta$ y destacar el valor de incorporar informacion fisica previa.
+- Como explicarlo: contrastar explicitamente la lectura frecuentista y bayesiana de $\lambda$ en el ejemplo de conteos, destacando que el prior debe respetar restricciones fisicas (como positividad).
 - Por que se eligio: muestra actualidad metodologica y una forma natural de cuantificar incertidumbre.
 
 4. Seleccion y validacion de modelos
@@ -53,7 +62,8 @@ Al final de la exposicion, se espera que las y los estudiantes puedan:
 2. Introducir la verosimilitud como respuesta a una pregunta concreta: que valores de parametro hacen mas plausibles los datos observados.
 3. Usar minimos cuadrados solo como consecuencia del caso gaussiano, no como punto de partida.
 4. Presentar Bayes como ampliacion conceptual, no como reemplazo dogmatico del enfoque frecuentista.
-5. Cerrar con mensaje: ajustar no es inferir, e inferir no es validar automaticamente.
+5. Mantener un ejemplo unico (conteos Poisson) para evitar saltos de contexto y reforzar comparabilidad entre enfoques.
+6. Cerrar con mensaje: ajustar no es inferir, e inferir no es validar automaticamente.
 
 ## Razon global de la propuesta
 

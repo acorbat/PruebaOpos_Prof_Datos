@@ -33,10 +33,10 @@
 \setbeamerfont{title}{series=\bfseries}
 
 \title{Inferencia estadistica en datos experimentales}
-\subtitle{Clase de oposicion - 20 minutos}
-\author{Postulante}
+\subtitle{}
+\author{Agustin Corbat}
 \institute{Departamento de Fisica, FCEN-UBA}
-\date{Mayo MMXXVI}
+\date{}
 
 \begin{document}
 
@@ -46,7 +46,7 @@
 \end{frame}
 
 % --- Agenda ---
-\begin{frame}{Hoja de ruta (20 min)}
+\begin{frame}{Hoja de ruta}
 \begin{enumerate}
   \item Del dato al modelo probabilistico.
   \item Verosimilitud y MLE.
@@ -84,6 +84,23 @@ Preguntas operativas:
 \end{itemize}
 \end{frame}
 
+% --- Ejemplo guia ---
+\begin{frame}{Ejemplo guia: conteo de decaimientos}
+\begin{block}{Escenario experimental}
+En intervalos fijos de tiempo registramos conteos $k_i$ de eventos de decaimiento.
+\end{block}
+
+\begin{itemize}
+  \item Modelo de ruido natural: $k_i \sim \mathrm{Poisson}(\lambda)$.
+  \item Objetivo: inferir la tasa media $\lambda$ y su incertidumbre.
+  \item Pregunta metodologica: que cambia frente al caso gaussiano?
+\end{itemize}
+
+\begin{alertblock}{Mensaje}
+El experimento sugiere el modelo estadistico: no todo problema debe forzarse a minimos cuadrados.
+\end{alertblock}
+\end{frame}
+
 % --- Verosimilitud ---
 \begin{frame}{Verosimilitud y maxima verosimilitud}
 Si suponemos una familia $f(x\mid\theta)$, la verosimilitud es:
@@ -103,6 +120,8 @@ El estimador MLE elige:
   \item No hay algoritmo universal: hay supuestos y consecuencias.
 \end{itemize}
 \end{block}
+\vspace{0.3em}
+\small En el ejemplo de conteos Poisson, el MLE para $\lambda$ coincide con la media muestral de los conteos.
 \end{frame}
 
 % --- Bayes ---
@@ -123,7 +142,7 @@ P(\theta\mid D) = \frac{P(D\mid\theta) P(\theta)}{P(D)}
 \begin{column}{0.5\textwidth}
 \begin{block}{Ejemplo de prior util}
 \small
-Una masa o escala fisica debe respetar restricciones plausibles.
+Para la tasa $\lambda$ del ejemplo, elegir soporte positivo ($\lambda>0$) evita regiones no fisicas.
 \end{block}
 \end{column}
 \end{columns}
